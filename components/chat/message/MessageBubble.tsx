@@ -29,8 +29,7 @@ export default function MessageBubble({
 }: Props) {
   const { user: currentUser } = useAuth();
 
-  const activeUnreadSnapshot =
-    unreadSnapshot?.chatId === chatId ? unreadSnapshot : null;
+  const activeUnreadSnapshot = unreadSnapshot?.chatId === chatId ? unreadSnapshot : null;
 
   if (messages.length === 0) {
     return <EmptyChatState />;
@@ -51,8 +50,7 @@ export default function MessageBubble({
       "
     >
       {messages.map((message) => {
-        const isFirstUnread =
-          message.id === activeUnreadSnapshot?.firstUnreadMessageId;
+        const isFirstUnread = message.id === activeUnreadSnapshot?.firstUnreadMessageId;
 
         return (
           <div key={message.id} className="w-full min-w-0">

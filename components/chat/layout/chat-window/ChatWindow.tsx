@@ -12,12 +12,8 @@ import TypingIndicator from "../../actions/TypingIndicator";
 import { useMarkMessagesAsSeen } from "@/hooks/chat/layout/useMarkMessagesAsSeen";
 import { useAuth } from "@/context/AuthContext";
 
-export default function ChatWindow({
-  handleLeaveChat,
-}: {
-  handleLeaveChat: () => void;
-}) {
-    const { user: currentUser } = useAuth();
+export default function ChatWindow({handleLeaveChat}: {handleLeaveChat: () => void}) {
+  const { user: currentUser } = useAuth();
 
   const {
     selectedChat,

@@ -14,12 +14,7 @@ type Props = {
   groupMembers: UserProfile[];
 };
 
-export default function ChatProfileAvatar({
-  selectedUser,
-  selectedGroup,
-  isGroupChat,
-  groupMembers,
-}: Props) {
+export default function ChatProfileAvatar({ selectedUser, selectedGroup, isGroupChat, groupMembers}: Props) {
   const {
     presence,
     displayName,

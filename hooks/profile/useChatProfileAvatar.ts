@@ -23,11 +23,7 @@ type Props = {
   isGroupChat: boolean;
 };
 
-export function useChatProfileAvatar({
-  selectedUser,
-  selectedGroup,
-  isGroupChat,
-}: Props) {
+export function useChatProfileAvatar({selectedUser, selectedGroup, isGroupChat}: Props) {
   const { user: currentUser } = useAuth();
   const { settings: targetPrivacy } = useUserPrivacySettings(
     !isGroupChat ? selectedUser?.uid : undefined,
@@ -42,7 +38,7 @@ export function useChatProfileAvatar({
 
   const canSeeProfilePhoto =  isGroupChat ||  selectedUser?.uid === currentUser?.uid || targetPrivacy?.profilePhoto === "everyone";
   const canSeePresence =
-    !isGroupChat &&
+ !isGroupChat &&
     targetPrivacy?.lastSeen === "everyone" &&
     viewerPrivacy?.lastSeen === "everyone";
 
@@ -55,8 +51,6 @@ export function useChatProfileAvatar({
     : canSeeProfilePhoto
       ? selectedUser?.photoURL || ""
       : "";
-
-  const isOnline = presence?.state === "online";
 
   const canUpdateGroupPhoto = Boolean(
     isGroupChat && selectedGroup?.createdBy === currentUser?.uid && !uploading,
@@ -115,7 +109,6 @@ export function useChatProfileAvatar({
 
   return {
     presence,
-    isOnline,
     groupPhoto,
     displayName,
     displayPhoto,

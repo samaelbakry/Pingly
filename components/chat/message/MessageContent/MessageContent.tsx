@@ -26,6 +26,7 @@ export default function MessageContent({
 }: Props) {
   const [showActions, setShowActions] = useState(false);
 
+  // Mobile
   const handleMessageClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (window.innerWidth >= 768) return;
 
@@ -38,6 +39,7 @@ export default function MessageContent({
     setShowActions(false);
   };
 
+  // Desktop
   const handleMouseEnter = () => {
     if (window.matchMedia("(min-width: 768px)").matches) {
       setShowActions(true);

@@ -8,10 +8,7 @@ type Props = {
   onCancel: () => void;
 };
 
-export default function ReplyingToPreview({
-  replyTo,
-  onCancel,
-}: Props) {
+export default function ReplyingToPreview({ replyTo, onCancel}: Props) {
   const isImage = replyTo.type === "image";
 
   return (

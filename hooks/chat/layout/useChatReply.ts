@@ -11,13 +11,9 @@ type Props = {
   selectedUserName: string | undefined;
 };
 
-export function useChatReply({
-  currentUserId,
-  chatUsers,
-  selectedUserName,
-}: Props) {
-  const [replyingTo, setReplyingTo] =
-    useState<ReplyTo | null>(null);
+export function useChatReply({ currentUserId, chatUsers, selectedUserName}: Props) {
+  
+  const [replyingTo, setReplyingTo] = useState<ReplyTo | null>(null);
 
   const handleReply = (message: Message) => {
     const senderName =

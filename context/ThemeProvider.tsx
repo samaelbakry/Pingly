@@ -16,13 +16,9 @@ const ThemeContextProvider = ({ children }: { children: React.ReactNode }) => {
   const applyTheme = (selectedTheme: Theme) => {
     const root = document.documentElement;
 
-    const systemPrefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-    const shouldBeDark =
-      selectedTheme === "dark" ||
-      (selectedTheme === "system" && systemPrefersDark);
+    const shouldBeDark = selectedTheme === "dark" || (selectedTheme === "system" && systemPrefersDark);
 
     root.classList.toggle("dark", shouldBeDark);
   };
@@ -45,6 +41,7 @@ const ThemeContextProvider = ({ children }: { children: React.ReactNode }) => {
 
     setTheme(nextTheme);
   };
+  
   useEffect(() => {
     applyTheme(theme);
     localStorage.setItem("theme", theme);
