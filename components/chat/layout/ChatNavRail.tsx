@@ -1,10 +1,10 @@
 "use client";
 
-import { Archive, Circle, MessageCircle } from "lucide-react";
-import Link from "next/link";
-import { Dispatch, SetStateAction } from "react";
-import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { Archive, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Dispatch, SetStateAction } from "react";
 
 interface ChatNavRailProps {
   setShowArchived: Dispatch<SetStateAction<boolean>>;
@@ -47,6 +47,7 @@ export default function ChatNavRail({
         "
       >
         <div className="flex flex-col items-center gap-6">
+        
           <div className="relative group flex items-center">
             <Link
               href="/chatDashboard"

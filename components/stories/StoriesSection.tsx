@@ -201,12 +201,13 @@ export default function StoriesSection() {
   };
 
   return (
-    <section className="w-full min-w-0 shrink-0 mx-10">
-      <div className="mb-1.5 flex items-center justify-between px-1">
-        {uploading && (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-orange-500" />
-        )}
-      </div>
+    <section className="relative flex h-full w-full min-w-0 shrink-0 flex-col justify-center overflow-hidden">
+      {uploading && (
+        <div className="absolute right-2 top-1 z-10 flex items-center gap-1 text-[10px] font-medium text-violet-500">
+          <Loader2 className="size-3 animate-spin" />
+          <span>Uploading</span>
+        </div>
+      )}
 
       <input
         ref={fileInputRef}
@@ -217,20 +218,28 @@ export default function StoriesSection() {
         disabled={uploading}
       />
 
-      <div className="chat-scroll flex snap-x items-start gap-3 overflow-x-auto overflow-y-hidden px-3 py-1.5 sm:gap-4 sm:px-4">
-        {/* Your story */}
-        <div className="flex w-14 shrink-0 snap-start flex-col items-center gap-1.5 sm:w-16">
-          <div className="relative size-14 sm:size-16">
+      {/* Stories List */}
+      <div className="chat-scroll flex h-full w-full snap-x items-center gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-2 py-1 sm:gap-3.5 sm:px-3">
+
+        {/* My Story */}
+        <div className="flex w-13 shrink-0 snap-start flex-col items-center gap-1 sm:w-[58px]">
+          <div className="group relative">
             <button
               type="button"
               onClick={openMyStories}
               disabled={uploading}
               aria-label={myQueue.length ? "View your stories" : "Add a story"}
-              className={`flex size-full items-center justify-center rounded-full p-[2.5px] transition-transform hover:scale-105 active:scale-95 disabled:opacity-60 ${
-                myQueue.length
-                  ? "bg-linear-to-tr from-orange-500 via-amber-400 to-orange-500"
-                  : "border-2 border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
-              }`}
+              className={`
+                flex size-12 items-center justify-center rounded-full
+                p-[2.5px] transition-all duration-300
+                hover:scale-105 active:scale-95
+                disabled:opacity-60 sm:size-[54px]
+                ${
+                  myQueue.length
+                    ? "bg-linear-to-tr from-violet-600 via-fuchsia-500 to-indigo-400 shadow-sm shadow-violet-500/20"
+                    : "border-2 border-dashed border-zinc-300 bg-white dark:border-zinc-700 dark:bg-zinc-900"
+                }
+              `}
             >
               <Avatar className="size-full border-2 border-white dark:border-zinc-950">
                 <AvatarImage
@@ -238,28 +247,40 @@ export default function StoriesSection() {
                   alt="Your profile"
                   className="object-cover"
                 />
-                <AvatarFallback className="bg-orange-500/10 text-sm font-bold text-orange-500 sm:text-base">
+
+                <AvatarFallback className="bg-violet-500/10 text-sm font-bold text-violet-600 dark:text-violet-400">
                   {myProfile?.name?.charAt(0).toUpperCase() || "Y"}
                 </AvatarFallback>
               </Avatar>
             </button>
 
+            {/* Add Story Button */}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
               aria-label="Add to story"
-              className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-sky-500 text-white shadow-sm transition-transform hover:scale-110 active:scale-95 disabled:opacity-60 sm:size-6 dark:border-zinc-950"
+              className="
+                absolute -bottom-0.5 -right-0.5
+                flex size-5 items-center justify-center
+                rounded-full border-2 border-white
+                bg-violet-600 text-white shadow-sm
+                transition-all duration-200
+                hover:scale-110 hover:bg-violet-700
+                active:scale-95 disabled:opacity-60
+                sm:size-6 dark:border-zinc-950
+              "
             >
-              <Plus className="size-3 sm:size-3.5" strokeWidth={3} />
+              <Plus className="size-3" strokeWidth={3} />
             </button>
           </div>
 
-          <span className="w-full truncate text-center text-[11px] font-medium text-zinc-700 sm:text-xs dark:text-zinc-300">
+          <span className="w-full truncate text-center text-[10px] font-medium text-zinc-600 dark:text-zinc-400 sm:text-[11px]">
             Your story
           </span>
         </div>
 
+        {/* Contacts Stories */}
         {contacts.map((contact) => {
           const hasStory = contactsQueue.some(
             (entry) => entry.owner.uid === contact.uid,
@@ -272,22 +293,40 @@ export default function StoriesSection() {
               key={contact.uid}
               type="button"
               onClick={() => openContactStories(contact.uid)}
-              className="flex w-14 shrink-0 snap-start flex-col items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 sm:w-16"
+              className="
+                group flex w-13 shrink-0 snap-start
+                flex-col items-center gap-1
+                transition-transform duration-300
+                hover:scale-105 active:scale-95
+                sm:w-14.5
+              "
             >
-              <span className="flex size-14 items-center justify-center rounded-full bg-linear-to-tr from-orange-500 via-pink-500 to-amber-400 p-[2.5px] sm:size-16">
+              <span
+                className="
+                  flex size-12 items-center justify-center
+                  rounded-full
+                  bg-linear-to-tr from-violet-600 via-fuchsia-500 to-indigo-400
+                  p-[2.5px]
+                  shadow-sm shadow-violet-500/15
+                  transition-all duration-300
+                  group-hover:shadow-md group-hover:shadow-violet-500/25
+                  sm:size-13.5
+                "
+              >
                 <Avatar className="size-full border-2 border-white dark:border-zinc-950">
                   <AvatarImage
                     src={contact.photoURL || undefined}
                     alt={contact.name}
                     className="object-cover"
                   />
-                  <AvatarFallback className="bg-zinc-100 text-sm font-bold text-zinc-600 sm:text-base dark:bg-zinc-800 dark:text-zinc-300">
+
+                  <AvatarFallback className="bg-zinc-100 text-sm font-bold text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
                     {contact.name?.charAt(0).toUpperCase() || "U"}
                   </AvatarFallback>
                 </Avatar>
               </span>
 
-              <span className="w-full truncate text-center text-[11px] font-medium text-zinc-700 sm:text-xs dark:text-zinc-300">
+              <span className="w-full truncate text-center text-[10px] font-medium text-zinc-600 transition-colors group-hover:text-violet-600 dark:text-zinc-400 dark:group-hover:text-violet-400 sm:text-[11px]">
                 {contact.name.split(" ")[0]}
               </span>
             </button>
@@ -295,8 +334,8 @@ export default function StoriesSection() {
         })}
 
         {myQueue.length === 0 && contactsQueue.length === 0 && (
-          <div className="flex min-h-14 items-center px-1 sm:min-h-16">
-            <p className="text-[11px] text-zinc-400 sm:text-xs dark:text-zinc-500">
+          <div className="flex min-h-12 shrink-0 items-center px-1">
+            <p className="text-[10px] font-medium text-zinc-400 dark:text-zinc-500 sm:text-[11px]">
               No other stories yet
             </p>
           </div>

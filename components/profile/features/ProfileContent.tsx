@@ -9,7 +9,6 @@ import {
   Phone,
   UserRound,
   ExternalLink,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 

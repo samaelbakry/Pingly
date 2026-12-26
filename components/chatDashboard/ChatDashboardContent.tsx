@@ -23,11 +23,11 @@ export default function ChatDashboardContent() {
       className="
         relative flex h-dvh min-h-0 w-full flex-col overflow-hidden
         bg-slate-50/50 text-slate-800
-        selection:bg-orange-500 selection:text-white
+        selection:bg-violet-500 selection:text-white
         dark:bg-zinc-950 dark:text-zinc-100
       "
     >
-      <div
+       <div
         className="
           pointer-events-none absolute left-1/2 top-0 z-20
           h-150 w-250 -translate-x-1/2 rounded-full
@@ -53,20 +53,9 @@ export default function ChatDashboardContent() {
         "
       />
 
+
       <Navbar />
 
-      <div
-        className={`
-    chat-scroll relative z-50
-    h-[70px] max-h-[70px] shrink-0
-    w-full min-w-0
-    overflow-x-hidden overflow-y-hidden overscroll-contain
-    ${hasSelectedChat ? "hidden md:block" : "block"}
-    sm:h-[84px] sm:max-h-[84px]
-  `}
-      >
-        <StoriesSection />
-      </div>
       <main
         className="
           relative z-40 mx-auto flex min-h-0 min-w-0
@@ -76,7 +65,13 @@ export default function ChatDashboardContent() {
           md:p-6 md:pb-6
         "
       >
-        <div className="relative z-40 flex min-h-0 min-w-0 w-full flex-1 gap-2 overflow-hidden sm:gap-3 md:gap-4">
+        <div
+          className="
+            relative z-40 flex min-h-0 min-w-0
+            w-full flex-1 gap-2 overflow-hidden
+            sm:gap-3 md:gap-4
+          "
+        >
           <ChatNavRail
             setShowArchived={setShowArchived}
             showArchived={showArchived}
@@ -84,17 +79,29 @@ export default function ChatDashboardContent() {
 
           <div
             className={`
-              chat-scroll h-full min-h-0 min-w-0 shrink-0
+              flex h-full min-h-0 min-w-0 shrink-0 flex-col
               transition-all duration-300 ease-in-out
               w-full md:w-80 lg:w-96
               ${
                 hasSelectedChat
-                  ? "hidden md:block"
-                  : "block animate-in fade-in zoom-in-95 duration-200"
+                  ? "hidden md:flex"
+                  : "flex animate-in fade-in zoom-in-95 duration-200"
               }
             `}
           >
-            <ChatSidebar showArchived={showArchived} />
+            <div
+              className="
+                h-[76px] max-h-[76px] w-full shrink-0
+                overflow-hidden
+                sm:h-[88px] sm:max-h-[88px]
+              "
+            >
+              <StoriesSection />
+            </div>
+
+            <div className="chat-scroll min-h-0 min-w-0 flex-1 overflow-hidden">
+              <ChatSidebar showArchived={showArchived} />
+            </div>
           </div>
 
           <div
@@ -124,13 +131,14 @@ export default function ChatDashboardContent() {
                 >
                   <ArrowLeft
                     className="
-                      h-5 w-5 stroke-[2.5] text-orange-500
-                      dark:text-orange-400
+                      h-5 w-5 stroke-[2.5] text-violet-500
+                      dark:text-violet-400
                     "
                   />
                 </button>
               </div>
             )}
+
             <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-1">
               <ChatWindow handleLeaveChat={clearSelectedChat} />
             </div>
